@@ -11,8 +11,8 @@ The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `
 halogen-translatable = { git = "https://github.com/halogenhq/halogen-translatable", branch = "release/0.5" }
 
 [patch.crates-io]
-halogen = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
-halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
+halogen = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }
+halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }
 ```
 
 Make the model translatable as Spatie's [installation](https://spatie.be/docs/laravel-translatable-rust/v1/installation-setup) says: a `Json<Value>` column for each translatable attribute, and an `impl HasTranslations` that names them in `TRANSLATABLE`.
