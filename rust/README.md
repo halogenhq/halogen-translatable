@@ -4,15 +4,15 @@ A [Halogen](https://github.com/halogenhq/halogen) panel's translatable fields, c
 
 ## Installation
 
-The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `main` until its release, so add the crate from its repository, and Halogen from the commit that the crate's own manifest pins, in your application's `Cargo.toml`:
+The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and laravel-rust 0.4. Add the crate from its repository, and Halogen from the commit that the crate's own manifest pins, in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-halogen-translatable = { git = "https://github.com/halogenhq/halogen-translatable" }
+halogen-translatable = { git = "https://github.com/halogenhq/halogen-translatable", branch = "release/0.5" }
 
 [patch.crates-io]
-halogen = { git = "https://github.com/halogenhq/halogen", rev = "823e0ab403b5c4efda008c3f290b37a3011cf8dc" }
-halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "823e0ab403b5c4efda008c3f290b37a3011cf8dc" }
+halogen = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
+halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
 ```
 
 Make the model translatable as Spatie's [installation](https://spatie.be/docs/laravel-translatable-rust/v1/installation-setup) says: a `Json<Value>` column for each translatable attribute, and an `impl HasTranslations` that names them in `TRANSLATABLE`.
