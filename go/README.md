@@ -4,10 +4,10 @@ A [Halogen](https://github.com/halogenhq/halogen) panel's translatable fields, c
 
 ## Installation
 
-The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `main` until its release, so add the module at a commit of this repository, which brings the commit of Halogen that its `go.mod` requires:
+The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
 
 ```shell
-go get github.com/halogenhq/halogen-translatable/go@main
+go get "github.com/halogenhq/halogen-translatable/go@$(git ls-remote https://github.com/halogenhq/halogen-translatable release/0.5 | cut -f1)"
 ```
 
 Make the model translatable as the package's README says: a `db.JSON[any]` field for each translatable attribute, and the `translatable.Model` methods, `TranslatableAttributes`, `TranslationAttribute` and `SetTranslationAttribute`, on its pointer. Set the field to a new value in `SetTranslationAttribute` rather than change its map in place, since Halogen hands the package a copy of the stored record.
