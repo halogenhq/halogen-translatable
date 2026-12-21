@@ -21,7 +21,7 @@ defaults:
 jobs:
   # halogen enables laravel-rust's `database` feature and leaves the driver to the application, and that feature compiles
   # only beside a driver, so the crate alone is checked with SQLite's. Then the dependencies, on each change and each
-  # week: none unused, and `deny.toml`'s rules on RustSec's advisories, their licenses and sources, and the drivers.
+  # week: none unused, and `deny.toml`'s rules on RustSec's advisories, their licences and sources, and the drivers.
   lint:
     runs-on: ubuntu-latest
     steps:
