@@ -4,15 +4,10 @@ A [Halogen](https://github.com/halogenhq/halogen) panel's translatable fields, c
 
 ## Installation
 
-The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and laravel-rust 0.4. Add the crate from its repository, and Halogen from the commit that the crate's own manifest pins, in your application's `Cargo.toml`:
+The crate requires Halogen 0.5 on Laravel 0.4:
 
-```toml
-[dependencies]
-halogen-translatable = { git = "https://github.com/halogenhq/halogen-translatable", branch = "release/0.5" }
-
-[patch.crates-io]
-halogen = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }
-halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }
+```shell
+cargo add halogen-translatable
 ```
 
 Make the model translatable as Spatie's [installation](https://spatie.be/docs/laravel-translatable-rust/v1/installation-setup) says: a `Json<Value>` column for each translatable attribute, and an `impl HasTranslations` that names them in `TRANSLATABLE`.
@@ -57,7 +52,7 @@ laravel-translatable reads its settings from the environment: `TRANSLATABLE_FALL
 |---|---|
 | 0.5 | 0.1 |
 
-Until Halogen 0.5.0 is on crates.io, the crate builds on the commit of Halogen that its manifest pins, and the `compatibility` workflow's check of the [plugin directory](https://github.com/halogenhq/plugins), which takes Halogen's releases, waits for it.
+The `compatibility` workflow runs the [plugin directory](https://github.com/halogenhq/plugins)'s check on each Halogen release that the crate allows.
 
 ## Development
 
@@ -73,8 +68,6 @@ DATABASE_URL=mariadb://root@127.0.0.1/translatable cargo test
 ```
 
 halogen enables laravel-rust's `database` feature, which compiles only beside a driver, and leaves the driver to the application. The tests take SQLite's, PostgreSQL's and MySQL's, which serves MariaDB too, from the dev-dependencies, and a check of the crate alone takes SQLite's through the `database-sqlite` feature, as its workflows and docs.rs do.
-
-crates.io trusts the `release` workflow once it has the crate, so publish the first version by hand with an API token, before its tag. Then name the repository, `release.yml` and the `release` environment as the crate's trusted publisher.
 
 ## License
 
